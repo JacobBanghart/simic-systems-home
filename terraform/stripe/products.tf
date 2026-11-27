@@ -31,7 +31,7 @@ resource "stripe_product" "avatar_the_last_airbender_jumpstart_booster_display" 
 resource "stripe_price" "avatar_the_last_airbender_jumpstart_booster_display" {
   product             = stripe_product.avatar_the_last_airbender_jumpstart_booster_display.id
   currency            = "usd"
-  unit_amount         = 11375
+  unit_amount         = 9500
   tax_behavior        = "exclusive"
   lookup_key          = "avatar-the-last-airbender-jumpstart-booster-display-avatar-the-last-airbender-tla"
   transfer_lookup_key = true
@@ -68,7 +68,7 @@ resource "stripe_product" "avatar_the_last_airbender_play_booster_display" {
 resource "stripe_price" "avatar_the_last_airbender_play_booster_display" {
   product             = stripe_product.avatar_the_last_airbender_play_booster_display.id
   currency            = "usd"
-  unit_amount         = 13982
+  unit_amount         = 11900
   tax_behavior        = "exclusive"
   lookup_key          = "avatar-the-last-airbender-play-booster-display-avatar-the-last-airbender-tla"
   transfer_lookup_key = true
@@ -253,7 +253,7 @@ resource "stripe_product" "lorwyn_eclipsed_play_booster_display" {
 resource "stripe_price" "lorwyn_eclipsed_play_booster_display" {
   product             = stripe_product.lorwyn_eclipsed_play_booster_display.id
   currency            = "usd"
-  unit_amount         = 13667
+  unit_amount         = 11200
   tax_behavior        = "exclusive"
   lookup_key          = "lorwyn-eclipsed-play-booster-display-lorwyn-eclipsed-ecl"
   transfer_lookup_key = true
@@ -401,7 +401,7 @@ resource "stripe_product" "marvel_super_heros_jumpstart_booster_display" {
 resource "stripe_price" "marvel_super_heros_jumpstart_booster_display" {
   product             = stripe_product.marvel_super_heros_jumpstart_booster_display.id
   currency            = "usd"
-  unit_amount         = 16245
+  unit_amount         = 11200
   tax_behavior        = "exclusive"
   lookup_key          = "marvel-super-heros-jumpstart-booster-display-marvel-super-heros-msh"
   transfer_lookup_key = true
@@ -512,7 +512,7 @@ resource "stripe_product" "teenage_mutant_ninja_turtles_play_booster_display" {
 resource "stripe_price" "teenage_mutant_ninja_turtles_play_booster_display" {
   product             = stripe_product.teenage_mutant_ninja_turtles_play_booster_display.id
   currency            = "usd"
-  unit_amount         = 14106
+  unit_amount         = 11700
   tax_behavior        = "exclusive"
   lookup_key          = "teenage-mutant-ninja-turtles-play-booster-display-teenage-mutant-ninja-turtles-tmt"
   transfer_lookup_key = true
