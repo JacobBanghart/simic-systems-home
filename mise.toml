@@ -10,8 +10,9 @@ terraform = "1.15.8"
 # `vault login -method=oidc role=admin` (then `mise cache clear` if a value
 # came back empty). Only test-mode and public values live here; the live
 # Stripe key is fetched by the tasks that need it, at run time, never cached.
+# VAULT_ADDR comes from your environment (e.g. exported in the shell
+# profile); it is not committed here.
 [env]
-VAULT_ADDR = "https://vault.example.com"
 PUBLIC_POSTHOG_HOST = "https://us.i.posthog.com"
 PUBLIC_POSTHOG_PROJECT_TOKEN = { value = "{{ exec(command=config_root ~ '/scripts/cached-secret posthog-project-token vault kv get -field=project_token secret/simic-systems/posthog') }}", redact = true }
 # The local Worker (mise run dev) runs against the Stripe SANDBOX.
