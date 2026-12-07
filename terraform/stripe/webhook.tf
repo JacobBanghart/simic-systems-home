@@ -8,8 +8,13 @@
 # stop and plan the secret rotation first.
 # Production only: the sandbox workspace (local testing) receives events
 # through `stripe listen` instead of a hosted endpoint.
+#
+# STORE CLOSED (2026-12-06): the endpoint is deleted (count = 0) because the
+# Worker it pointed at is gone. To reopen, restore
+# `count = terraform.workspace == "default" ? 1 : 0` and `prevent_destroy`,
+# apply, then put the new signing secret on the Worker (NEW-STORE.md, section 6).
 resource "stripe_webhook_endpoint" "storefront" {
-  count = terraform.workspace == "default" ? 1 : 0
+  count = 0
 
   url         = "https://simic.systems/api/webhook/"
   description = "Simic Systems LLC Endpoint"
@@ -30,9 +35,6 @@ resource "stripe_webhook_endpoint" "storefront" {
     "charge.dispute.created",
   ]
 
-  lifecycle {
-    prevent_destroy = true
-  }
 }
 
 moved {

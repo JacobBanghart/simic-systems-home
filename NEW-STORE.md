@@ -352,24 +352,47 @@ failures in the Stripe dashboard.
 
 ## 12. Closing a store
 
-What closing simic.systems took, in order (December 2026):
+What closing simic.systems took, from most to least reversible (2026-12-06):
 
-1. Check for open orders, disputes and balance in live Stripe.
+1. Check live Stripe for open orders, disputes and balance.
 2. Archive every product: `active = false` in `products.tf`, apply to live
-   and sandbox, commit. The storefront lists nothing and checkout refuses
-   orders. Reverse with `active = true`.
-3. Set `STORE_CLOSED = true` in `src/consts.ts` and deploy: the home page shows
-   a closed notice. Archived product URLs already return 404.
+   and sandbox. The storefront lists nothing and checkout refuses orders.
+3. Set `STORE_CLOSED = true` in `src/consts.ts` and deploy: the home page
+   shows a closed notice.
 4. Expire each Stripe Tax registration (Settings → Tax → Registrations, or
    `POST /v1/tax/registrations/<id>` with `expires_at=now`).
 5. Export the year's charges, payouts and tax data for the final sales-tax
-   return and income tax.
-6. Close the seller's permit with the state, effective after the last sale.
-7. Keep the Stripe account open about 120 days for chargebacks, then close it.
-8. After that: delete the webhook endpoint (remove `prevent_destroy` first),
-   the Worker and its routes, and disable the drift workflow. Keep the Vault
-   secrets and Terraform state if you might reopen.
+   return and income tax. Close the seller's permit with the state.
+6. Disable the drift workflow (`gh workflow disable stripe-drift.yml`) and
+   delete the repo's GitHub secrets.
+7. Turn off Email Routing (deletes the forwarding rules and the root MX, SPF
+   and DKIM records) and the zone's Email Sending config (the `cf-bounce`
+   records). Park the domain's mail: null MX (`MX 0 .`), `v=spf1 -all`, and
+   keep DMARC `p=reject`.
+8. Delete the Worker, its custom domain and routes, and the placeholder
+   `AAAA 100::` record. Remove the search-engine verification TXT.
+9. Delete the Stripe webhook endpoint (`count = 0` in `webhook.tf`, apply).
+10. `terraform destroy` the `cloudflare` stack (KV namespaces) and the
+    `github-ci` stack (the AWS OIDC provider and drift role).
+11. Delete the analytics project, the drift check's restricted Stripe key,
+    and archive the repo.
+12. Last, after the ~120-day chargeback window: close the Stripe account.
 
-To reopen: set the products back to `active = true`, `STORE_CLOSED = false`,
-add a Stripe Tax registration, and re-check the webhook endpoint and Worker
-secrets.
+Kept on purpose: the domain (auto-renews), the Vault secrets, the Terraform
+state in S3 and this repo.
+
+**To reopen**, roughly in reverse:
+
+1. Unarchive the repo. `mise run tf:cloudflare -- apply` and copy the new KV
+   IDs into `wrangler.json`; `mise run tf:github-ci -- apply`.
+2. Enable Email Routing again, re-add the `contact@` rule, re-enable Email
+   Sending for the zone, and delete the null MX and `v=spf1 -all` records.
+3. Restore `count` and `prevent_destroy` in `webhook.tf`, apply, and put the
+   new signing secret on the Worker. Put `STRIPE_SECRET_KEY` on it too
+   (Vault `stripe-live`).
+4. Set the products back to `active = true` (live and sandbox),
+   `STORE_CLOSED = false`, restore the contact-page line in the closed notice
+   if you keep it, then deploy and attach the custom domain (section 5).
+5. Add a Stripe Tax registration, a new restricted key and the GitHub secrets
+   (section 4), a new analytics project, and
+   `gh workflow enable stripe-drift.yml`.
