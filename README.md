@@ -2,6 +2,8 @@
 
 Trading card storefront at [simic.systems](https://simic.systems), built with Astro 7 and deployed to Cloudflare Workers.
 
+**Status: closed (2026-12-06).** Every product is archived and the home page shows a closed notice. To start a new Stripe store from this code, follow [NEW-STORE.md](NEW-STORE.md); section 12 there covers closing and reopening.
+
 Sells sealed Magic: The Gathering products. Products, prices and shipping rates live in Stripe (managed with Terraform) and are cached in Cloudflare KV. Checkout is a Stripe Checkout session; stock is tracked in product metadata.
 
 ## Stack
