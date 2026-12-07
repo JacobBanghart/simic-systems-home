@@ -5,7 +5,7 @@ import BaseHead from "../components/BaseHead.astro";
 import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
 import { MainPage } from "../components/MainPage";
-import { SITE_TITLE, SITE_DESCRIPTION, FOUNDER_PLAYING_SINCE } from "../consts";
+import { SITE_TITLE, SITE_DESCRIPTION, FOUNDER_PLAYING_SINCE, STORE_CLOSED } from "../consts";
 import { fetchStoreProducts } from "../lib/stripeProducts";
 import { optimizeProductImage } from "../lib/optimizeProductImage";
 import type { ProductData } from "../types";
@@ -124,6 +124,17 @@ const organizationSchema = {
             <section class="py-16 md:py-24 bg-surface-container-lowest relative overflow-hidden border-b border-outline-variant/40">
                 <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-primary-fixed-dim/5 via-surface-container-lowest to-surface-container-lowest z-0 pointer-events-none"></div>
                 <div class="max-w-3xl mx-auto px-4 md:px-margin-desktop text-center relative z-10">
+                    {STORE_CLOSED ? (
+                    <>
+                    <h1 class="font-headline italic text-3xl md:text-5xl font-normal text-on-surface mb-4">
+                        The store is closed.
+                    </h1>
+                    <p class="font-body text-lg text-on-surface-variant/80 mx-auto max-w-2xl">
+                        Simic Systems is no longer taking orders. Thank you to everyone who bought from us. For a question about a past order, use the <a class="underline" href="/contact/">contact page</a>.
+                    </p>
+                    </>
+                    ) : (
+                    <>
                     <h1 class="font-headline italic text-3xl md:text-5xl font-normal text-on-surface mb-4">
                         Sealed Magic<span class="not-italic text-primary-container">, Delivered.</span>
                     </h1>
@@ -142,6 +153,8 @@ const organizationSchema = {
                             <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
                         </button>
                     </form>
+                    </>
+                    )}
                 </div>
             </section>
             <section class="py-8 bg-surface-container-lowest border-b border-outline-variant/40">
